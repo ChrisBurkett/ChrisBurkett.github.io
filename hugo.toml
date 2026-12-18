@@ -1,6 +1,26 @@
-Change
-steam to match others
+baseURL = "https://burkett.blog/"
+locale = "en"
+title = "Cyber and Fires"
 
-Undre video tamper turn it off 
+[params]
+  handle = "burkett.blog"
+  description = "Cyber security, red teaming, and home lab notes."
+  postsPerPage = 20
 
-Under Record schedule asnatpato shecudle uncheck box
+[taxonomies]
+  tag = "tags"
+
+[permalinks.page]
+  posts = "/:slug/"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[outputFormats.JSON]
+  baseName = "index"
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  noClasses = true
+  style = "dracula"
