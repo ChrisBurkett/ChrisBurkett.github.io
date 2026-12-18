@@ -17,7 +17,7 @@ Write your post here in Markdown.
 
 A picture from the pic folder:
 
-![Describe the picture](/pic/your-image.png)
+![Describe the picture](/img/shield.svg)
 
 A code block:
 
