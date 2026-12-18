@@ -1,0 +1,6 @@
+# crawler.txt for burkett.blog
+# This is a plain-text note, not a standard: crawlers only obey /robots.txt.
+# Crawling is welcome. Please keep it polite (about 1 request per second or slower).
+# Rules:    https://burkett.blog/robots.txt
+# Sitemap:  https://burkett.blog/sitemap.xml
+# Security: https://burkett.blog/.well-known/security.txt

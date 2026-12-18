@@ -1,24 +1,30 @@
-# My blog (Hugo, terminal theme)
+# burkett.blog
+
+Source for my blog (Hugo, terminal theme) on GitHub Pages. This file is only the repo's
+front page. It is not published on the site, so edit it freely.
+
+## Folders
+| Folder | What goes in it |
+|---|---|
+| `content/posts/` | Blog posts: one `.md` file per post |
+| `content/pic/` | Pictures. Published at `https://burkett.blog/pic/<filename>` |
+| `templates/` | `new-post.md`, the starting template. NOT published on the website |
+| `static/` | robots.txt, security.txt, flag.txt, favicon |
+
+## Publish a post (no tools needed)
+1. On github.com open the repo, then `content/posts/`, then **Add file > Upload files**.
+2. Drop in your `.md` file and click **Commit changes**.
+3. If it uses pictures, do the same in `content/pic/`.
+4. About a minute later it is live: on the home page (newest first), in search, and under its tags.
+
+Start each post from `templates/new-post.md` (copy it, rename it, fill it in).
+Reference a picture like this: `![what it shows](/pic/my-image.png)`
+Use hyphens in file names, no spaces. Names are case-sensitive: `Shield.png` is not `shield.png`.
+
+## How posts are dated and ordered
+Newest first, by date and time. A post's date is, in order: `date:` in its front matter,
+a date at the start of the file name (`2026-12-18-my-post.md`), or else the moment you
+FIRST uploaded it (editing it later does not move it).
 
 ## Preview locally
     hugo server -D
-
-## New post
-    hugo new content posts/my-post.md
-Edit it, set `draft: false`, commit, push.
-
-## Publish on GitHub Pages
-1. Create a GitHub repo (e.g. `myblog`) and push this folder to `main`.
-2. Repo Settings -> Pages -> Source: **GitHub Actions**.
-3. Every push to `main` rebuilds and deploys (see `.github/workflows/hugo.yml`).
-
-## Custom domain (optional)
-Add a file `static/CNAME` containing your domain, set the DNS A records to
-185.199.108.153 / .109.153 / .110.153 / .111.153 and a `www` CNAME to
-`<user>.github.io`, then enter the domain in Settings -> Pages.
-Update `baseURL` in `hugo.toml`.
-
-## Customize
-- Header handle and site name: `hugo.toml`
-- Colors/fonts: `assets/css/style.css` (variables at the top)
-- Thumbnails: add `image: "/img/foo.jpg"` to a post's front matter (file in `static/img/`)

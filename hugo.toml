@@ -1,9 +1,12 @@
+# Change baseURL to your real address (see README.md)
 baseURL = "https://burkett.blog/"
 locale = "en"
+timeZone = "America/Denver"   # times without an offset are read as Mountain time
+enableGitInfo = true            # lets undated posts fall back to the date they were committed
 title = "Cyber and Fires"
 
 [params]
-  handle = "burkett.blog"
+  handle = "burkett.blog"          # shown in the header prompt: burkett.blog:~$
   description = "Cyber security, red teaming, and home lab notes."
   postsPerPage = 20
 
@@ -11,7 +14,7 @@ title = "Cyber and Fires"
   tag = "tags"
 
 [permalinks.page]
-  posts = "/:slug/"
+  posts = "/:slugorfilename/"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -24,3 +27,39 @@ title = "Cyber and Fires"
 [markup.highlight]
   noClasses = true
   style = "dracula"
+
+
+# A post gets its date from, in order: front matter `date:`, a date in the filename
+# (2026-12-18-my-post.md or 2026-12-18-14-30-00-my-post.md), the git commit date,
+# then the file's modified time.
+[frontmatter]
+  date = ["date", ":filename", ":git", ":fileModTime"]
+
+# Folder layout: posts go in content/posts/, pictures go in content/pic/.
+# content/pic is published at https://burkett.blog/pic/<filename>
+[module]
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+    files = ["! pic/**"]
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "content/pic"
+    target = "static/pic"
