@@ -1,0 +1,85 @@
+{{ define "main" }}
+<div class="prompt search-prompt">
+  <span class="ps1">~$</span> <span class="cmd is-typing" data-speed="65">grep -ri</span>
+  <span class="search-box"><input id="q" type="text" placeholder="pattern" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search posts"></span>
+  <span class="search-scope">posts/</span>
+</div>
+<p id="status" class="comment"># type to search all posts</p>
+<div id="results"></div>
+<script>
+(async () => {
+  const base = "{{ "/" | relURL }}";
+  let idx = [];
+  try { idx = await (await fetch(base + "index.json")).json(); } catch (e) {}
+  idx.forEach(p => { p.flat = (p.content || "").replace(/\s+/g, " "); });
+  const q = document.getElementById("q"), out = document.getElementById("results"), status = document.getElementById("status");
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // Build a fragment with every match of `term` wrapped in <mark> (DOM-built, no innerHTML)
+  function hl(text, term) {
+    const frag = document.createDocumentFragment(), re = new RegExp(esc(term), "gi");
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      frag.append(text.slice(last, m.index));
+      const k = document.createElement("mark"); k.textContent = m[0]; frag.append(k);
+      last = m.index + m[0].length;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    frag.append(text.slice(last));
+    return frag;
+  }
+
+  // Up to 3 context snippets around matches in the body text
+  function snippets(flat, term) {
+    const lo = flat.toLowerCase(), t = term.toLowerCase(), hits = [];
+    let from = 0, pos;
+    while ((pos = lo.indexOf(t, from)) !== -1) { hits.push(pos); from = pos + t.length; }
+    const out = []; let lastEnd = -1;
+    for (const h of hits) {
+      if (h < lastEnd) continue;
+      const s = Math.max(0, h - 55), e = Math.min(flat.length, h + t.length + 85);
+      out.push({ text: (s > 0 ? "…" : "") + flat.slice(s, e) + (e < flat.length ? "…" : ""), at: flat.slice(h, h + t.length) });
+      lastEnd = e;
+      if (out.length === 3) break;
+    }
+    return { list: out, total: hits.length, shown: out.length };
+  }
+
+  function render() {
+    const term = q.value.trim();
+    out.replaceChildren(); status.className = "comment";
+    if (!term) { status.textContent = "# type to search all posts"; return; }
+    const lo = term.toLowerCase();
+    const res = [];
+    for (const p of idx) {
+      const inTitle = p.title.toLowerCase().includes(lo), inSub = (p.subtitle || "").toLowerCase().includes(lo);
+      const inTags = (p.tags || []).some(t => t.name.toLowerCase().includes(lo));
+      const sn = snippets(p.flat, term);
+      if (inTitle || inSub || inTags || sn.total) res.push({ p, sn, score: (inTitle ? 100 : 0) + (inTags ? 30 : 0) + (inSub ? 20 : 0) + sn.total });
+    }
+    res.sort((a, b) => b.score - a.score);
+    if (!res.length) { status.className = "comment err"; status.textContent = 'grep: no matches for "' + term + '"'; return; }
+    status.textContent = "# " + res.length + " post" + (res.length === 1 ? "" : "s") + " match";
+    for (const { p, sn } of res) {
+      const art = document.createElement("article"); art.className = "hit";
+      const head = document.createElement("p"); head.className = "hit-head";
+      const d = document.createElement("time"); d.textContent = p.date;
+      const a = document.createElement("a"); a.href = p.url; a.append(hl(p.title, term));
+      head.append(d, " ", a);
+      const tags = document.createElement("p"); tags.className = "tags";
+      (p.tags || []).forEach(t => { const x = document.createElement("a"); x.className = "tag"; x.href = t.url; x.textContent = "#" + t.slug; tags.append(x, " "); });
+      art.append(head, tags);
+      if (p.subtitle && p.subtitle.toLowerCase().includes(lo)) { const s = document.createElement("p"); s.className = "subtitle"; s.append(hl(p.subtitle, term)); art.append(s); }
+      sn.list.forEach(s => {
+        const b = document.createElement("a"); b.className = "snippet";
+        b.href = p.url + "#:~:text=" + encodeURIComponent(s.at);  // jumps to where the match sits in the post
+        b.append(hl(s.text, term)); art.append(b);
+      });
+      if (sn.total > sn.shown) { const m = document.createElement("p"); m.className = "more"; m.textContent = "# +" + (sn.total - sn.shown) + " more"; art.append(m); }
+      out.append(art);
+    }
+  }
+  q.addEventListener("input", render);
+})();
+</script>
+{{ end }}

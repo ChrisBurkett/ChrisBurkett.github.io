@@ -1,0 +1,4 @@
+{{ define "main" }}
+<p class="prompt"><span class="ps1">~$</span> <span class="cmd is-typing" data-speed="65">ls -t posts/</span></p>
+{{ partial "postlist.html" (where site.RegularPages "Type" "posts") }}
+{{ end }}

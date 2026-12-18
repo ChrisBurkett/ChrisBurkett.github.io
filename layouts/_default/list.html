@@ -1,0 +1,4 @@
+{{ define "main" }}
+<p class="prompt"><span class="ps1">~$</span> <span class="cmd is-typing">ls posts/ --tag={{ .Title | urlize }}</span></p>
+{{ partial "postlist.html" .Pages }}
+{{ end }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<p class="prompt"><span class="ps1">~$</span> <span class="cmd is-typing">cat posts/{{ .File.ContentBaseName }}.md</span></p>
+<article>
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+    <p class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · {{ .ReadingTime }} min read</p>
+    <p class="tags">{{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle | urlize }}</a> {{ end }}</p>
+  </header>
+  {{ with .Params.image }}<img class="hero" src="{{ . | relURL }}" alt="">{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

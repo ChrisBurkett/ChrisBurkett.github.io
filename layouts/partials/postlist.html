@@ -1,0 +1,13 @@
+<ul class="post-list">
+{{ range . }}{{ $page := . }}
+  <li>
+    {{ with .Params.image }}<a class="thumb" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
+    <div>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+      <p class="tags">{{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle | urlize }}</a> {{ end }}</p>
+    </div>
+  </li>
+{{ end }}
+</ul>

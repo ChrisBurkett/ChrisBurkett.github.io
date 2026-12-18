@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0f0d">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Params.subtitle }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ range .AlternativeOutputFormats }}{{ if eq .Name "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
+  {{ $css := resources.Get "css/style.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("typing")</script>
+  <script src="/js/typing.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="{{ "/" | relURL }}"><span class="user">{{ site.Params.handle }}:~$</span><span class="cursor" aria-hidden="true"></span></a>
+    <nav>
+      <a href="{{ "search/" | relURL }}">[search]</a>
+      <a href="{{ "tags/" | relURL }}">[tags]</a>
+      <a href="{{ "index.xml" | relURL }}">[rss]</a>
+    </nav>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+    <p class="prompt"><span class="ps1">~$</span> <a href="{{ "/" | relURL }}">cd ..</a></p>
+  </main>
+</body>
+</html>
