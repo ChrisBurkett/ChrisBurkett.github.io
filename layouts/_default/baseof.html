@@ -8,6 +8,7 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ if .IsPage }}{{ partial "post-title.html" . }}{{ else }}{{ .Title }}{{ end }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Params.subtitle }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AlternativeOutputFormats }}{{ if eq .Name "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
   {{ $css := resources.Get "css/style.css" | resources.Minify | resources.Fingerprint }}
