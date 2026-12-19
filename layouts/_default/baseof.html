@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}">
+<html lang="{{ site.Language.Locale }}"{{ if .IsHome }} data-home{{ end }}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0d0f0d">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ if .IsPage }}{{ partial "post-title.html" . }}{{ else }}{{ .Title }}{{ end }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Params.subtitle }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ range .AlternativeOutputFormats }}{{ if eq .Name "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
   {{ $css := resources.Get "css/style.css" | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("typing")</script>
   <script src="/js/typing.js" defer></script>
+  <script src="/js/tab-title.js" defer></script>
 </head>
 <body>
   <header class="site-header">

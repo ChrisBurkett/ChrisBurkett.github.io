@@ -10,7 +10,7 @@
 (async () => {
   const base = "{{ "/" | relURL }}";
   let idx = [];
-  try { idx = await (await fetch(base + "index.json")).json(); } catch (e) {}
+  try { idx = await (await fetch(base + "index.json?v={{ now.Unix }}", { cache: "no-cache" })).json(); } catch (e) {}
   idx.forEach(p => { p.flat = (p.content || "").replace(/\s+/g, " "); });
   const q = document.getElementById("q"), out = document.getElementById("results"), status = document.getElementById("status");
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

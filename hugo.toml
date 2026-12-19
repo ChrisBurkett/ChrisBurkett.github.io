@@ -3,7 +3,7 @@ baseURL = "https://burkett.blog/"
 locale = "en"
 timeZone = "America/Denver"   # times without an offset are read as Mountain time
 enableGitInfo = true            # lets undated posts fall back to the date they were committed
-title = "Cyber and Fires"
+title = "burkett.blog"
 
 [params]
   handle = "burkett.blog"          # shown in the header prompt: burkett.blog:~$
