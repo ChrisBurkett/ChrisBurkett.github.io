@@ -1,0 +1,7 @@
+{{- /* Title from front matter, else built from the filename (date prefix removed) */ -}}
+{{- $t := .Title -}}
+{{- if not $t -}}
+  {{- $n := replaceRE `^\d{4}-\d{2}-\d{2}([Tt-]\d{2}-\d{2}(-\d{2})?)?-?` "" .File.ContentBaseName -}}
+  {{- $t = $n | replaceRE `[-_]+` " " | title -}}
+{{- end -}}
+{{- return $t -}}
